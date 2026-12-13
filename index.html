@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090f1b"><title>STOCK AI — 국내 주식 분석</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090f1b;--panel:#111c2c;--panel2:#16243a;--line:#26364d;--text:#edf3fc;--muted:#8fa0b7;--blue:#8bb0ff;--green:#5cdbb0;--red:#ff7f91;--gold:#f0ca79}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#1b3458 0,transparent 42%),var(--bg);color:var(--text);font-family:"DM Sans","Noto Sans KR",sans-serif}
+.app{max-width:1240px;margin:auto;padding:22px 24px 50px}header{height:52px;display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(140deg,#a6c4ff,#557bdd);display:grid;place-items:center;color:#0b1730;font-weight:900;font-size:22px}.brand b{letter-spacing:1.4px;font-size:18px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}.live{font-size:10px;border:1px solid #285845;color:#85e7c0;background:#102a25;border-radius:30px;padding:8px 11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px}
+.hero{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.eyebrow{color:var(--blue);font-size:10px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.5px;margin:8px 0}.hero p{font-size:12px;color:var(--muted);margin:0}.asof{font-size:10px;color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:15px}.panel,.metric{background:linear-gradient(145deg,#132137,#101a29);border:1px solid var(--line);border-radius:18px}.metric{padding:15px}.metric label{font-size:10px;color:var(--muted)}.metric strong{display:block;font-size:21px;margin:8px 0 4px}.metric small{font-size:10px;color:var(--muted)}
+.panel{padding:17px;margin-bottom:15px;min-width:0}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panelhead h2{font-size:14px;margin:0}.sub{font-size:10px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:15px}.row{display:flex;gap:8px;align-items:center}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab,.pill{border:1px solid var(--line);border-radius:9px;background:#101c2c;color:#b5c4d8;padding:8px 12px;font-size:10px}.tab.active{background:#263c5e;border-color:#5575a7;color:white}.search{display:flex;gap:8px;margin-bottom:12px}.search input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;background:#0a1422;color:var(--text);padding:12px;outline:none}.btn{border:0;border-radius:10px;background:#8bb0ff;color:#0a1730;font-weight:800;padding:0 16px}.list{display:flex;flex-direction:column}.item{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid #223047;cursor:pointer}.item:last-child{border:0}.item:hover .iname{color:var(--blue)}.iname{font-size:12px;font-weight:700}.icode{font-size:9px;color:var(--muted);margin-top:4px}.right{text-align:right}.price{font-size:12px;font-weight:700}.change{font-size:10px;margin-top:4px}.save{background:#19283d;color:#c0cde0;border:1px solid var(--line);padding:7px 9px;border-radius:8px;font-size:10px}.save.on{color:var(--gold)}
+.chartwrap{position:relative;background:#0a1422;border:1px solid #1f2e43;border-radius:13px;height:340px;overflow:hidden}.chartwrap canvas{width:100%;height:100%;display:block}.chartnote{font-size:9px;color:#8191a7;margin-top:8px;line-height:1.6}.chartstatus{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-size:11px;line-height:1.8;pointer-events:none}
+.forecast{height:230px}.stocktitle{display:flex;align-items:center;gap:10px}.stocktitle strong{font-size:15px}.stocktitle span{font-size:10px;color:var(--muted)}.bigprice{font-size:26px;font-weight:800;margin-top:8px}.signal{display:inline-block;padding:5px 8px;border-radius:6px;font-size:9px;font-weight:800}.positive{background:#12392e;color:#7de3ba}.negative{background:#40232c;color:#ff9cab}.neutral{background:#1d2c43;color:#b3c9f5}
+.newsitem{padding:12px 0;border-bottom:1px solid #223047}.newsitem:last-child{border:0}.meta{font-size:9px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap;margin-bottom:6px}.newsitem a{font-size:11px;line-height:1.7;color:#e7eef8;text-decoration:none}.newsitem a:hover{color:var(--blue)}.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:11px;line-height:1.8}.brief{border:1px solid #2a3d58;background:#0b1726;border-radius:12px;padding:14px}.brief p{font-size:11px;line-height:1.8;color:#c5d1e0;margin:8px 0 0}.bar{height:6px;background:#29374a;border-radius:10px;overflow:hidden;margin:10px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#7199f1,#5cdbb0);width:50%}.footer{text-align:center;color:#66778e;font-size:9px;line-height:1.8;margin:25px 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#eaf1ff;color:#10203a;border-radius:10px;padding:10px 15px;font-size:11px;opacity:0;transition:.2s}.toast.show{opacity:1}
+@media(max-width:760px){.app{padding:15px 12px 35px}header{margin-bottom:22px}.hero{display:block}.asof{display:block;margin-top:12px}.grid3{gap:7px}.metric{padding:11px}.metric strong{font-size:16px}.layout{grid-template-columns:1fr;gap:0}.panel{padding:14px}.chartwrap{height:300px}.forecast{height:210px}}
+</style></head><body><main class="app">
+<header><div class="brand"><div class="logo">S</div><div><b>STOCK AI</b><small>KOREA MARKET INTELLIGENCE</small></div></div><div class="live"><i class="dot"></i>DATA MONITOR</div></header>
+<section class="hero"><div><div class="eyebrow">KOREA MARKET · QUANT INSIGHT</div><h1>숫자로 읽는 시장의 흐름.</h1><p>차트부터 뉴스, 종목 후보와 시나리오 분석까지 한 화면에서.</p></div><span class="asof" id="updated">데이터 연결 중</span></section>
+<section class="grid3">
+<div class="metric"><label>KOSPI</label><strong id="kospi">--</strong><small id="kospiChange">지수 데이터 확인 중</small></div>
+<div class="metric"><label>KOSDAQ</label><strong id="kosdaq">--</strong><small id="kosdaqChange">지수 데이터 확인 중</small></div>
+<div class="metric"><label>데이터 상태</label><strong id="state">연결 중</strong><small id="stateDetail">네이버 증권 공개 데이터</small></div>
+</section>
+<section class="panel"><div class="panelhead"><h2>시장 지수 차트</h2><span class="sub">앱 내부 캔버스 그래프 · KOSPI</span></div><div class="chartwrap"><canvas id="marketChart"></canvas><div class="chartstatus" id="marketStatus">시장 데이터를 불러오는 중…</div></div></section>
+<div class="layout"><div>
+<section class="panel"><div class="panelhead"><h2>종목 탐색</h2><span class="sub">국내 상장 종목</span></div><div class="search"><input id="search" placeholder="종목명 또는 종목코드"><button class="btn" id="searchBtn">검색</button></div><div class="tabs"><button class="tab active" data-kind="popular">주요 종목</button><button class="tab" data-kind="momentum">상승률 상위</button><button class="tab" data-kind="volume">거래량 상위</button></div><div class="list" id="stockList"><div class="empty">종목 데이터를 불러오는 중입니다.</div></div></section>
+<section class="panel"><div class="panelhead"><h2>종목 상세 분석</h2><span class="sub" id="chartPeriod">최근 거래 데이터</span></div><div class="stocktitle"><strong id="selectedName">삼성전자</strong><span id="selectedCode">005930</span></div><div class="bigprice" id="selectedPrice">데이터 대기</div><div id="selectedChange" class="change"></div><div class="tabs" style="margin-top:13px"><button class="tab active" data-period="day">일봉</button><button class="tab" data-period="week">주봉</button><button class="tab" data-period="month">월봉</button></div><div class="chartwrap"><canvas id="stockChart"></canvas><div class="chartstatus" id="stockStatus">주가 데이터를 불러오는 중…</div></div><div class="chartnote" id="chartNote">실제 데이터 연결 후 차트가 표시됩니다.</div></section>
+<section class="panel"><div class="panelhead"><h2>예상 변동 시나리오</h2><span class="sub">과거 가격 기반 통계 추정</span></div><div class="brief" id="forecastSummary">가격 데이터 확보 후 계산합니다.</div><div class="chartwrap forecast" style="margin-top:12px"><canvas id="forecastChart"></canvas><div class="chartstatus" id="forecastStatus">분석 대기</div></div><div class="chartnote">예상 범위는 과거 수익률과 변동성을 이용한 단순 통계 시나리오이며 목표가나 수익 보장이 아닙니다.</div></section>
+</div><div>
+<section class="panel"><div class="panelhead"><h2>관심 종목 후보</h2><span class="signal neutral">DATA-BASED</span></div><div class="brief"><p>상승률·거래량·가격 추세 데이터를 기준으로 관찰 후보를 정렬합니다. 매수 추천이나 미래 수익 보장은 아닙니다.</p></div><div id="recommendations" class="list" style="margin-top:10px"><div class="empty">후보 데이터를 수집하고 있습니다.</div></div></section>
+<section class="panel"><div class="panelhead"><h2>뉴스 분석</h2><span class="sub" id="newsUpdated">업데이트 대기</span></div><div id="newsBrief" class="brief"><b>뉴스 흐름 분석 대기</b><p>뉴스를 불러오면 제목 기준 호재·악재 키워드를 집계합니다.</p></div><div id="newsList" style="margin-top:10px"><div class="empty">최신 뉴스를 불러오는 중…</div></div><div class="chartnote">뉴스 분류는 제목의 키워드 기반 참고 분석입니다. 기사 본문과 공시 원문을 함께 확인하세요.</div></section>
+<section class="panel"><div class="panelhead"><h2>공시 · 원문 확인</h2><span class="sub">공식 출처</span></div><div class="list">
+<a class="newsitem" href="https://dart.fss.or.kr/" target="_blank" rel="noopener" style="text-decoration:none;color:#cfe0f7;font-size:11px">금융감독원 DART 전자공시 ↗</a>
+<a class="newsitem" href="https://finance.naver.com/news/" target="_blank" rel="noopener" style="text-decoration:none;color:#cfe0f7;font-size:11px">네이버 금융 뉴스 ↗</a>
+<a class="newsitem" href="https://www.krx.co.kr/" target="_blank" rel="noopener" style="text-decoration:none;color:#cfe0f7;font-size:11px">한국거래소 ↗</a>
+</div></section>
+<section class="panel"><div class="panelhead"><h2>관심 목록</h2><span class="sub">이 기기에 저장</span></div><div id="watchList" class="list"><div class="empty">별표를 눌러 관심 종목을 추가하세요.</div></div></section>
+</div></div>
+<footer class="footer">STOCK AI · 데이터 기반 학습·정보 제공용<br>실시간 시세는 데이터 공급자의 제공 범위와 지연에 따릅니다. 본 앱은 투자 자문 또는 매수·매도 권유가 아닙니다.</footer>
+</main><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const API='https://m.stock.naver.com/front-api';
+const POLL='https://polling.finance.naver.com/api/realtime';
+const known=[
+['005930','삼성전자','KOSPI'],['000660','SK하이닉스','KOSPI'],['373220','LG에너지솔루션','KOSPI'],['005380','현대차','KOSPI'],['035420','NAVER','KOSPI'],['000270','기아','KOSPI'],['207940','삼성바이오로직스','KOSPI'],['068270','셀트리온','KOSPI'],['035720','카카오','KOSPI'],['012450','한화에어로스페이스','KOSPI'],['086520','에코프로','KOSDAQ'],['196170','알테오젠','KOSDAQ'],['247540','에코프로비엠','KOSDAQ'],['028300','HLB','KOSDAQ'],['141080','리가켐바이오','KOSDAQ']
+].map(([code,name,market])=>({code,name,market}));
+let current=known[0],chartRows=[],period='day',listMode='popular',quotes={},allCandidates=[],saved=loadSaved();
+function loadSaved(){try{return JSON.parse(localStorage.getItem('stockai-saved')||'[]')}catch{return []}}
+function fmt(n){return Number(n).toLocaleString('ko-KR',{maximumFractionDigits:2})}
+function num(v){if(v===null||v===undefined)return NaN;return Number(String(v).replace(/[,%+\s]/g,''))}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function getJson(url){let r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+function findArray(obj,depth=0){if(depth>6||!obj)return null;if(Array.isArray(obj)){if(obj.length&&typeof obj[0]==='object')return obj;for(const x of obj){const a=findArray(x,depth+1);if(a)return a}return null}if(typeof obj==='object'){for(const k of ['chart','data','result','items','stocks','list','content','priceList','output'])if(obj[k]){const a=findArray(obj[k],depth+1);if(a)return a}for(const v of Object.values(obj)){const a=findArray(v,depth+1);if(a)return a}}return null}
+function getField(o,keys){for(const k of keys)if(o[k]!==undefined&&o[k]!==null)return o[k];return undefined}
+function normalizeRows(raw){
+ const arr=findArray(raw)||[];let rows=arr.map(o=>{
+ const date=getField(o,['localDate','bizdate','date','dt','x','tradingDate','itemDate']);
+ const close=num(getField(o,['closePrice','close','currentPrice','nv','price','종가']));
+ const open=num(getField(o,['openPrice','open','시가'])),high=num(getField(o,['highPrice','high','고가'])),low=num(getField(o,['lowPrice','low','저가']));
+ const volume=num(getField(o,['accumulatedTradingVolume','volume','tradingVolume','거래량']));
+ return {date:String(date??''),close,open:Number.isFinite(open)?open:close,high:Number.isFinite(high)?high:close,low:Number.isFinite(low)?low:close,volume};
+ }).filter(x=>Number.isFinite(x.close)&&x.close>0);
+ return rows.slice(-120);
+}
+function drawLine(canvasId,rows,{forecast=false}={}){
+ const canvas=$(canvasId),wrap=canvas.parentElement,ctx=canvas.getContext('2d'),w=wrap.clientWidth,h=wrap.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ if(!rows||rows.length<2)return false;
+ const vals=rows.map(x=>x.close??x.value).filter(Number.isFinite);if(vals.length<2)return false;
+ let min=Math.min(...vals),max=Math.max(...vals);if(forecast){min=Math.min(min,...rows.map(x=>x.low??x.value));max=Math.max(max,...rows.map(x=>x.high??x.value))}
+ const pad={l:12,r:58,t:18,b:28},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;const range=max-min||1;min-=range*.1;max+=range*.1;
+ ctx.font='10px sans-serif';ctx.strokeStyle='#24344a';ctx.fillStyle='#8394aa';ctx.lineWidth=1;
+ for(let i=0;i<5;i++){let y=pad.t+ch*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();let val=max-(max-min)*i/4;ctx.fillText(fmt(val),w-pad.r+7,y+3)}
+ const x=i=>pad.l+cw*i/(rows.length-1),y=v=>pad.t+ch*(max-v)/(max-min);
+ if(forecast){ctx.fillStyle='rgba(111,151,235,.13)';ctx.beginPath();rows.forEach((r,i)=>ctx.lineTo(x(i),y(r.high??r.value)));for(let i=rows.length-1;i>=0;i--)ctx.lineTo(x(i),y(rows[i].low??rows[i].value));ctx.closePath();ctx.fill()}
+ ctx.strokeStyle=forecast?'#91b2ff':'#79a5ff';ctx.lineWidth=2;ctx.beginPath();rows.forEach((r,i)=>{let v=r.close??r.value;i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v))});ctx.stroke();
+ if(!forecast&&rows.length>2){rows.forEach((r,i)=>{if(i%Math.max(1,Math.floor(rows.length/7))===0){ctx.fillStyle='#8292a8';ctx.fillText(String(r.date).slice(-4),x(i)-9,h-8)}})}
+ if(forecast){ctx.setLineDash([4,4]);ctx.strokeStyle='#e9c879';ctx.beginPath();ctx.moveTo(x(Math.max(0,Math.floor(rows.length/2))),y(rows[Math.max(0,Math.floor(rows.length/2))].value));ctx.lineTo(x(rows.length-1),y(rows[rows.length-1].value));ctx.stroke();ctx.setLineDash([])}
+ return true;
+}
+function renderList(items){$('stockList').innerHTML=items.length?items.map(s=>{let q=quotes[s.code]||s;let p=num(q.closePrice??q.price??q.currentPrice),c=num(q.fluctuationsRatio??q.changeRate??q.cr);return `<div class="item" data-code="${s.code}"><div><div class="iname">${safe(s.name)}</div><div class="icode">${s.code} · ${s.market||''}</div></div><div class="right"><div class="price">${Number.isFinite(p)?fmt(p)+'원':'시세 확인'}</div><div class="change" style="color:${c>0?'var(--green)':c<0?'var(--red)':'var(--muted)'}">${Number.isFinite(c)?(c>0?'+':'')+c.toFixed(2)+'%':'--'}</div></div><button class="save ${saved.includes(s.code)?'on':''}" data-save="${s.code}">${saved.includes(s.code)?'★':'☆'}</button></div>`}).join(''):'<div class="empty">표시할 종목이 없습니다.</div>'}
+async function fetchQuote(code){const j=await getJson(POLL+'?query=SERVICE_ITEM:'+code);const d=j?.result?.areas?.flatMap(a=>a.datas||[])?.[0]||j?.result?.areas?.[0]?.datas?.[0];if(!d)throw Error('quote shape');return d}
+async function fetchChart(code,period){
+ const type=period==='week'?'candleWeek':period==='month'?'candleMonth':'candleDay';
+ const j=await getJson(`${API}/chart/domestic/stock/end?code=${code}&chartInfoType=item&scriptChartType=${type}`);
+ let rows=normalizeRows(j);
+ if(rows.length<2){
+  const from=new Date();from.setFullYear(from.getFullYear()-1);const ymd=d=>d.toISOString().slice(0,10).replaceAll('-','');
+  const u=`https://api.finance.naver.com/siseJson.naver?symbol=${code}&requestType=1&startTime=${ymd(from)}&endTime=${ymd(new Date())}&timeframe=${period==='day'?'day':period}`;
+  const r=await fetch(u);const t=await r.text();const parsed=JSON.parse(t.replace(/'/g,'"'));rows=parsed.slice(1).map(a=>({date:String(a[0]),open:+a[1],high:+a[2],low:+a[3],close:+a[4],volume:+a[5]})).filter(x=>x.close>0)
+ }
+ return rows;
+}
+function forecast(rows){
+ const closes=rows.map(r=>r.close).filter(x=>x>0);if(closes.length<15)return null;
+ const rets=[];for(let i=1;i<closes.length;i++)rets.push(Math.log(closes[i]/closes[i-1]));
+ const recent=rets.slice(-20),mu=recent.reduce((a,b)=>a+b,0)/recent.length;
+ const variance=recent.reduce((a,b)=>a+(b-mu)**2,0)/Math.max(1,recent.length-1),sd=Math.sqrt(variance);
+ const last=closes.at(-1),h=5,center=last*Math.exp(mu*h),vol=sd*Math.sqrt(h),low=center*Math.exp(-1.28*vol),high=center*Math.exp(1.28*vol);
+ const past=closes.slice(-20),sma=past.reduce((a,b)=>a+b,0)/past.length,trend=(last/sma-1)*100;
+ return {last,center,low,high,trend,vol:sd*100,mu:mu*100};
+}
+function renderForecast(rows){
+ const f=forecast(rows);if(!f){$('forecastSummary').textContent='가격 데이터가 충분하지 않아 예상 범위를 계산할 수 없습니다.';$('forecastStatus').style.display='grid';return}
+ const change=(f.center/f.last-1)*100;
+ $('forecastSummary').innerHTML=`<b>5거래일 통계 시나리오</b><p>중심 추정치 <b>${fmt(f.center)}원</b> (${change>=0?'+':''}${change.toFixed(2)}%)<br>변동 범위 <b>${fmt(f.low)}원 ~ ${fmt(f.high)}원</b><br>최근 20거래일 추세 ${f.trend>=0?'+':''}${f.trend.toFixed(2)}% · 일간 변동성 ${f.vol.toFixed(2)}%</p>`;
+ const vals=rows.slice(-12).map(r=>({value:r.close}));const last=f.last;
+ const future=[];for(let i=1;i<=5;i++){let center=last*Math.exp(f.mu/100*i);let vol=f.vol/100*Math.sqrt(i)*1.28;future.push({value:center,low:center*Math.exp(-vol),high:center*Math.exp(vol)})}
+ const merged=[...vals.map(v=>({value:v.value,low:v.value,high:v.value})),...future];$('forecastStatus').style.display='none';drawLine('forecastChart',merged,{forecast:true});
+}
+async function selectStock(s){
+ current=s;$('selectedName').textContent=s.name;$('selectedCode').textContent=s.code;$('selectedPrice').textContent='시세 불러오는 중…';$('selectedChange').textContent='';$('stockStatus').style.display='grid';$('stockStatus').textContent='실제 주가 데이터 요청 중…';$('forecastStatus').style.display='grid';$('chartPeriod').textContent=period==='day'?'일봉':period==='week'?'주봉':'월봉';
+ try{
+  const [q,rows]=await Promise.all([fetchQuote(s.code).catch(()=>null),fetchChart(s.code,period)]);
+  if(q){quotes[s.code]=q;const p=num(q.nv??q.closePrice??q.currentPrice),c=num(q.cr??q.fluctuationsRatio);$('selectedPrice').textContent=Number.isFinite(p)?fmt(p)+'원':'시세 정보 미제공';$('selectedChange').textContent=Number.isFinite(c)?`${c>0?'+':''}${c.toFixed(2)}% · 전일 대비`:'등락률 확인 불가';$('selectedChange').style.color=c>=0?'var(--green)':'var(--red)'}
+  else $('selectedPrice').textContent='현재 시세 연결 제한 · 차트는 별도 확인';
+  chartRows=rows;$('stockStatus').style.display='none';drawLine('stockChart',rows);$('chartNote').textContent=`${rows.length}개 가격 데이터 · ${rows.at(-1)?.date||'날짜 확인 불가'} 기준. 네이버 증권 공개 차트 데이터.`;
+  renderForecast(rows);renderList(currentList());
+ }catch(e){$('stockStatus').style.display='grid';$('stockStatus').textContent='차트 데이터를 가져오지 못했습니다. 네트워크 또는 데이터 제공자의 접근 제한일 수 있습니다.';$('forecastSummary').textContent='원본 가격 데이터가 없어 예상 분석을 중단했습니다.';$('forecastStatus').style.display='grid';$('forecastStatus').textContent='분석할 데이터 없음'}
+}
+function currentList(){if(listMode==='momentum')return allCandidates.slice().sort((a,b)=>(b.changeRate||0)-(a.changeRate||0));if(listMode==='volume')return allCandidates.slice().sort((a,b)=>(b.volume||0)-(a.volume||0));return known}
+async function loadIndices(){
+ try{const j=await getJson(POLL+'?query=SERVICE_INDEX:KOSPI,KOSDAQ');const areas=j?.result?.areas||[];const datas=areas.flatMap(a=>a.datas||[]);for(const d of datas){let name=d.cd||d.nm||'';let p=num(d.nv),c=num(d.cr);if(String(name).includes('KOSDAQ')||String(d.nm).includes('코스닥')){$('kosdaq').textContent=Number.isFinite(p)?fmt(p):'--';$('kosdaqChange').textContent=Number.isFinite(c)?`${c>0?'+':''}${c.toFixed(2)}%`:'지수 변동률'}else{$('kospi').textContent=Number.isFinite(p)?fmt(p):'--';$('kospiChange').textContent=Number.isFinite(c)?`${c>0?'+':''}${c.toFixed(2)}%`:'지수 변동률'}}
+ const rows=await fetchChart('KOSPI','day').catch(()=>[]);$('marketStatus').style.display='none';if(!drawLine('marketChart',rows)){$('marketStatus').style.display='grid';$('marketStatus').textContent='시장 지수 차트 데이터를 받지 못했습니다.'}
+ }catch(e){$('state').textContent='일부 제한';$('marketStatus').textContent='지수 연결 실패 · 종목별 차트 연결을 시도합니다.'}
+}
+async function loadCandidates(){
+ const urls=[`${API}/stock/domestic/stockList?sortType=up&category=KOSPI&page=1&pageSize=15`,`${API}/stock/domestic/stockList?sortType=up&category=KOSDAQ&page=1&pageSize=15`];
+ try{let all=[];for(const u of urls){try{let j=await getJson(u);let arr=findArray(j)||[];all.push(...arr.map(o=>({code:String(getField(o,['itemCode','stockCode','code','symbol'])||'').replace(/^A/,''),name:getField(o,['stockName','name','itemName'])||'',market:getField(o,['marketName','market'])||'',changeRate:num(getField(o,['fluctuationsRatio','changeRate','compareToPreviousCloseRate'])),volume:num(getField(o,['accumulatedTradingVolume','volume','tradingVolume']))})).filter(x=>x.code&&x.name))}catch{}}
+ allCandidates=all; if(all.length){$('recommendations').innerHTML=all.slice(0,8).map((s,i)=>`<div class="item" data-code="${safe(s.code)}"><div><div class="iname">${i+1}. ${safe(s.name)}</div><div class="icode">${s.code} · 상승률 상위 데이터</div></div><div class="right"><div class="change" style="color:var(--green)">${Number.isFinite(s.changeRate)?'+'+s.changeRate.toFixed(2)+'%':'--'}</div></div><span class="signal neutral">관찰</span></div>`).join('');renderList(currentList())}
+ else $('recommendations').innerHTML='<div class="empty">추천 후보를 가져오지 못했습니다. 데이터 연결 후 표시됩니다.</div>';
+ }catch{$('recommendations').innerHTML='<div class="empty">시장 후보 데이터 연결에 실패했습니다.</div>'}
+}
+const pos=['호실적','흑자','수주','공급계약','승인','성장','상향','최대 실적','매출 증가','신고가','강세','개선','확대','증가'];
+const neg=['적자','하향','급락','횡령','수사','제재','리콜','감소','실적 부진','파산','우려','약세','하락','철회','손실'];
+function labelNews(t){let p=pos.filter(k=>t.includes(k)).length,n=neg.filter(k=>t.includes(k)).length;return p>n?'호재':n>p?'악재':'중립'}
+async function loadNews(){
+ const u=`${API}/news/category?category=mainnews&page=1&pageSize=20`;
+ try{const j=await getJson(u);const arr=findArray(j)||[];const items=arr.map(o=>({title:getField(o,['title','newsTitle','articleTitle'])||'',url:getField(o,['officeUrl','articleUrl','url','link'])||'',source:getField(o,['officeName','source','pressName'])||'네이버 증권',time:getField(o,['datetime','date','publishedAt','publishDate'])||''})).filter(x=>x.title).slice(0,15);
+ if(!items.length)throw Error('empty');let p=0,n=0;items.forEach(x=>{let l=labelNews(x.title);if(l==='호재')p++;if(l==='악재')n++});
+ $('newsBrief').innerHTML=`<b>최근 뉴스 ${items.length}건 제목 분석</b><div class="bar"><span style="width:${Math.round(p/Math.max(items.length,1)*100)}%"></span></div><p>호재 키워드 ${p}건 · 악재 키워드 ${n}건 · 중립 ${items.length-p-n}건<br>기사 제목만 분류한 참고 지표입니다.</p>`;
+ $('newsList').innerHTML=items.map(x=>{let l=labelNews(x.title),cl=l==='호재'?'positive':l==='악재'?'negative':'neutral';let href='#';try{let a=new URL(x.url);if(a.protocol==='https:')href=a.href}catch{}return `<article class="newsitem"><div class="meta"><span class="signal ${cl}">${l}</span><span>${safe(x.source)}</span><span>${safe(x.time)}</span></div><a href="${href}" target="_blank" rel="noopener">${safe(x.title)} ↗</a></article>`}).join('');
+ $('newsUpdated').textContent='갱신 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+ }catch{$('newsBrief').innerHTML='<b>뉴스 데이터 연결 제한</b><p>이 브라우저에서 공개 뉴스 API 접근이 차단됐습니다. 아래 원문 사이트에서 최신 뉴스를 확인할 수 있습니다.</p>';$('newsList').innerHTML='<a class="newsitem" href="https://finance.naver.com/news/" target="_blank" rel="noopener">네이버 금융 뉴스 열기 ↗</a><a class="newsitem" href="https://news.google.com/search?q=%ED%95%9C%EA%B5%AD%20%EC%A6%9D%EC%8B%9C&hl=ko&gl=KR&ceid=KR%3Ako" target="_blank" rel="noopener">국내 증시 Google 뉴스 ↗</a>'}
+}
+$('stockList').addEventListener('click',e=>{const sv=e.target.closest('[data-save]');if(sv){e.stopPropagation();toggleSave(sv.dataset.save);return}const row=e.target.closest('[data-code]');if(row){let s=allCandidates.find(x=>x.code===row.dataset.code)||known.find(x=>x.code===row.dataset.code)||{code:row.dataset.code,name:row.dataset.code,market:'KR'};selectStock(s)}});
+$('recommendations').addEventListener('click',e=>{const row=e.target.closest('[data-code]');if(row){let s=allCandidates.find(x=>x.code===row.dataset.code)||{code:row.dataset.code,name:row.dataset.code,market:'KR'};selectStock(s)}});
+$('watchList').addEventListener('click',e=>{const row=e.target.closest('[data-code]');if(row){let s=known.find(x=>x.code===row.dataset.code)||allCandidates.find(x=>x.code===row.dataset.code);if(s)selectStock(s)}});
+function toggleSave(code){saved=saved.includes(code)?saved.filter(x=>x!==code):[...saved,code];localStorage.setItem('stockai-saved',JSON.stringify(saved));renderWatch();renderList(currentList());toast('관심 종목 목록을 업데이트했습니다.')}
+function renderWatch(){let arr=[...known,...allCandidates].filter((x,i,a)=>saved.includes(x.code)&&a.findIndex(y=>y.code===x.code)===i);$('watchList').innerHTML=arr.length?arr.map(s=>`<div class="item" data-code="${s.code}"><div><div class="iname">${safe(s.name)}</div><div class="icode">${s.code}</div></div><span></span><span class="signal neutral">저장</span></div>`).join(''):'<div class="empty">별표를 눌러 관심 종목을 추가하세요.</div>'}
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('active',x===b));listMode=b.dataset.kind;renderList(currentList())});
+document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('active',x===b));period=b.dataset.period;selectStock(current)});
+function searchStocks(){let q=$('search').value.trim().toLowerCase();let arr=[...known,...allCandidates].filter((s,i,a)=>a.findIndex(x=>x.code===s.code)===i).filter(s=>s.name.toLowerCase().includes(q)||s.code.includes(q));renderList(arr)}
+$('searchBtn').onclick=searchStocks;$('search').addEventListener('keydown',e=>{if(e.key==='Enter')searchStocks()});
+window.addEventListener('resize',()=>{if(chartRows.length)drawLine('stockChart',chartRows);});
+async function init(){
+ $('updated').textContent='기준 '+new Date().toLocaleString('ko-KR');
+ renderList(known);renderWatch();
+ await Promise.all([loadIndices(),loadCandidates(),loadNews(),selectStock(current)]);
+ $('state').textContent='요청 완료';$('stateDetail').textContent='외부 공개 데이터 응답 기준';
+}
+init();setInterval(()=>{loadIndices();loadNews();if(current)selectStock(current)},5*60*1000);
+</script></body></html>
